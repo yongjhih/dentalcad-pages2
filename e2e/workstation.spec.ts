@@ -34,7 +34,7 @@ test.describe('DentalCAD Pages E2E Clinical Workstation', () => {
     await expect(page.getByText('28 顆 FDI 牙位圖譜')).toBeVisible();
   });
 
-  test('drives 6-DOF Virtual Articulator, Live Occlusogram, 5-View Photos, Model Diff, and 28-FDI Tooth Editor', async ({ page }) => {
+  test('drives 6-DOF Virtual Articulator, Live Occlusogram, and 5-View Clinical Photos', async ({ page }) => {
     await page.goto('/index.html?view=iso&tab=articulator', { waitUntil: 'networkidle' });
 
     // Enable Live Occlusogram
@@ -53,12 +53,17 @@ test.describe('DentalCAD Pages E2E Clinical Workstation', () => {
     await page.getByRole('button', { name: /Open Front in lightbox/i }).click();
     await expect(page.getByRole('dialog')).toBeVisible();
     await page.keyboard.press('Escape');
+  });
 
-    // Switch to Model Diff tab & enable comparison
-    await page.getByRole('tab', { name: /Diff/i }).click();
+  test('runs 3D Model Diff comparison and 28-FDI Tooth Editor extract, undo, and prosthetic placement', async ({ page }) => {
+    await page.goto('/index.html?view=upper&tab=diff', { waitUntil: 'networkidle' });
+
+    // Enable Model Diff & verify RMSD telemetry
     await page.getByRole('switch', { name: /Enable 3D model diff/i }).click();
     await expect(page.getByText('MODEL DIFF', { exact: true })).toBeVisible();
     await expect(page.getByText(/RMSD/i)).toBeVisible();
+    // Turn off Diff before entering Tooth Editor
+    await page.getByRole('switch', { name: /Enable 3D model diff/i }).click();
 
     // Switch to 28-FDI Tooth Editor, extract #11, undo, and place prosthetic
     await page.getByRole('tab', { name: /Edit/i }).click();
