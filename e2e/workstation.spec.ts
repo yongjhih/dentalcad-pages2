@@ -91,9 +91,14 @@ test.describe('DentalCAD Pages E2E Clinical Workstation', () => {
     await expect(mcpCta).toBeVisible();
   });
 
-  test('serves compliant static showcase.html, mcp.html, and covpages/index.html endpoints', async ({ page }) => {
+  test('serves compliant static showcase.html, docs/, mcp.html, and covpages/index.html endpoints', async ({ page }) => {
     await page.goto('/showcase.html', { waitUntil: 'networkidle' });
     await expect(page.locator('h1')).toContainText('Vendor-Neutral Clinical 3D Dental CAD');
+
+    await page.goto('/docs/index.html', { waitUntil: 'networkidle' });
+    await expect(page.locator('h1')).toContainText('DentalCAD Pages');
+    await page.getByRole('button', { name: /Toggle documentation language/i }).click();
+    await expect(page.locator('h1')).toContainText('3D 牙科 CAD 工作站');
 
     await page.goto('/mcp.html', { waitUntil: 'networkidle' });
     await expect(page.locator('h1')).toContainText('Static MCP Pages Server');

@@ -737,6 +737,17 @@ export function App() {
               size="xs"
               variant="outline"
               className="hidden md:inline-flex"
+              render={<a href="./docs/" target="_blank" rel="noreferrer" />}
+              nativeButton={false}
+            >
+              <ExternalLink data-icon="inline-start" />
+              Docs
+            </Button>
+
+            <Button
+              size="xs"
+              variant="outline"
+              className="hidden lg:inline-flex"
               render={<a href="./showcase.html" target="_blank" rel="noreferrer" />}
               nativeButton={false}
             >

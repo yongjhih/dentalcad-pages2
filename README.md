@@ -18,6 +18,8 @@
 
 ## Ecosystem Support
 
+- **Live Workstation**: https://yongjhih.github.io/dentalcad-pages2/
+- **Documentation (`/docs`)**: https://yongjhih.github.io/dentalcad-pages2/docs/
 - **CLI**: `node bin/dentalcad.mjs info | inspect <file> | kinematics | audit-phi [dir] | serve [dir]`
 - **Agent Skill**: [`skills/dentalcad/SKILL.md`](./skills/dentalcad/SKILL.md)
 - **MCP Pages (WebMCP)**: Static endpoint at [`public/mcp.html`](./public/mcp.html) (`npx ai-proxy add https://yongjhih.github.io/dentalcad-pages2/mcp.html`)

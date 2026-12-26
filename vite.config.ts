@@ -16,6 +16,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, 'index.html'),
         showcase: path.resolve(__dirname, 'showcase.html'),
+        docs: path.resolve(__dirname, 'docs/index.html'),
       },
       output: {
         manualChunks(id) {
