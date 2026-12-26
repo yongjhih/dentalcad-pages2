@@ -1,0 +1,10 @@
+node_modules
+dist
+coverage
+.git
+.impeccable
+*.stl
+*.STL
+*.zip
+*.pdf
+.DS_Store

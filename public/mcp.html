@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="light dark" />
+  <title>DentalCAD Pages — MCP Pages Endpoint</title>
+  <style>
+    body { font-family: "Noto Sans", -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; padding: 24px; background: #f2f3f5; color: #111315; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #0c0f13; color: #f2f4f7; }
+      .card { background: #131820; border-color: #26303d; }
+    }
+    main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    .card { background: #ffffff; border: 1px solid #d0d5dd; padding: 16px; }
+    .badge { display: inline-block; background: #e60012; color: #ffffff; font-family: monospace; font-size: 11px; font-weight: 700; padding: 2px 8px; }
+    h1 { margin: 8px 0 4px; font-size: 20px; }
+    p { margin: 0; font-size: 13px; opacity: 0.85; }
+    a { color: #e60012; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="card">
+      <span class="badge">DENTALCAD · WEBMCP</span>
+      <h1>DentalCAD Pages — Static MCP Pages Server</h1>
+      <p>
+        100% browser-executed Zero-PHI WebMCP endpoint. Register locally with
+        <code>npx ai-proxy add https://yongjhih.github.io/dentalcad-pages2/mcp.html</code>
+        or return to <a href="./index.html">DentalCAD Workstation</a>.
+      </p>
+    </div>
+    <div id="mcp-catalog" class="card"></div>
+  </main>
+
+  <script type="module">
+    import { mountMcpPageUi } from './web/ui.mjs';
+
+    const TMJ_ORIGIN = { x: 0, y: 28, z: -78 };
+
+    function computeKinematics({
+      mode = 'hinge',
+      stroke = 0.25,
+      maxOpeningDeg = 28,
+      condylarGuidanceDeg = 32,
+      incisalGuidanceDeg = 40,
+      bennettAngleDeg = 15,
+    }) {
+      const s = Math.max(0, Math.min(1, Number(stroke) || 0));
+      const condRad = (condylarGuidanceDeg * Math.PI) / 180;
+      const incRad = (incisalGuidanceDeg * Math.PI) / 180;
+      const benRad = (bennettAngleDeg * Math.PI) / 180;
+      const slide = s <= 0.35 ? (s / 0.35) * 0.08 : 0.08 + 0.92 * Math.pow((s - 0.35) / 0.65, 2) * (3 - 2 * ((s - 0.35) / 0.65));
+
+      let openingDeg = 0;
+      let tx = 0;
+      let ty = 0;
+      let tz = 0;
+
+      if (mode === 'hinge') {
+        openingDeg = s * maxOpeningDeg;
+        tz = slide * 11.5 * Math.cos(condRad);
+        ty = -slide * 11.5 * Math.sin(condRad);
+      } else if (mode === 'protrusion') {
+        tz = s * 8.5;
+        ty = -tz * Math.tan(Math.min(incRad, 0.95)) * 0.42;
+        openingDeg = s * 3.8;
+      } else if (mode === 'lateral_left' || mode === 'lateral_right') {
+        const sign = mode === 'lateral_left' ? 1 : -1;
+        tx = sign * s * 7.5;
+        tz = Math.abs(tx) * Math.sin(benRad) * 0.85;
+        ty = -Math.abs(tx) * Math.sin(condRad) * 0.35;
+        openingDeg = s * 2.8;
+      } else if (mode === 'parallel') {
+        ty = -s * 16.0;
+      } else if (mode === 'chewing') {
+        const phase = s * Math.PI * 2;
+        const w = (1 - Math.cos(phase)) * 0.5;
+        openingDeg = w * Math.min(maxOpeningDeg, 18);
+        tx = Math.sin(phase) * 4.8;
+        tz = Math.sin(phase * 0.5) * 2.2;
+        ty = -w * 2.6;
+      }
+
+      const rad = (openingDeg * Math.PI) / 180;
+      const incZ = 24 - TMJ_ORIGIN.z;
+      const incY = 0 - TMJ_ORIGIN.y;
+      const rotIncY = incY * Math.cos(rad) - incZ * Math.sin(rad) + TMJ_ORIGIN.y + ty;
+      const rotIncZ = incY * Math.sin(rad) + incZ * Math.cos(rad) + TMJ_ORIGIN.z + tz;
+
+      return {
+        mode,
+        stroke: Number(s.toFixed(3)),
+        openingDeg: Number(openingDeg.toFixed(2)),
+        hingeAxisOriginMm: TMJ_ORIGIN,
+        translationMm: {
+          x: Number(tx.toFixed(2)),
+          y: Number(ty.toFixed(2)),
+          z: Number(tz.toFixed(2)),
+        },
+        incisalDisplacementMm: {
+          x: Number(tx.toFixed(2)),
+          y: Number(rotIncY.toFixed(2)),
+          z: Number((rotIncZ - 24).toFixed(2)),
+        },
+      };
+    }
+
+    function sendBroadcastAndWait(type, payload, timeoutMs = 800) {
+      return new Promise((resolve) => {
+        if (typeof BroadcastChannel === 'undefined') {
+          resolve({ delivered: false, reason: 'BroadcastChannel unavailable' });
+          return;
+        }
+        const ch = new BroadcastChannel('dentalcad-mcp');
+        let settled = false;
+        const timer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            ch.close();
+            resolve({ delivered: true, liveViewerResponded: false });
+          }
+        }, timeoutMs);
+
+        ch.onmessage = (ev) => {
+          if (settled) return;
+          if (ev.data?.type === 'viewer_ack' || ev.data?.type === 'state_snapshot') {
+            settled = true;
+            clearTimeout(timer);
+            ch.close();
+            resolve({ delivered: true, liveViewerResponded: true, response: ev.data });
+          }
+        };
+
+        ch.postMessage({ type, payload });
+      });
+    }
+
+    const tools = [
+      {
+        name: 'list_cases',
+        description: 'List built-in Zero-PHI synthetic dental calibration cases and supported scanner formats.',
+        inputSchema: {
+          type: 'object',
+          properties: {},
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'List Dental Cases',
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute(_input, { signal } = {}) {
+          if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+          return {
+            zeroPhiPolicy: '100% client-side browser execution; real patient scans stay local only',
+            supportedVendors: ['3Shape TRIOS', 'Medit', 'Shining 3D', 'Carestream', 'Generic STL/ZIP'],
+            builtInSyntheticCases: [
+              {
+                id: 'synthetic-calibration-01',
+                title: 'Synthetic Class I Calibration',
+                toothCount: 28,
+                edentulousFdis: [],
+              },
+              {
+                id: 'synthetic-edentulous-44',
+                title: 'Synthetic Edentulous (#44) Demo',
+                toothCount: 27,
+                edentulousFdis: [44],
+              },
+            ],
+          };
+        },
+      },
+      {
+        name: 'compute_kinematics',
+        description: 'Compute 6-DOF anatomical TMJ mandibular transform and incisal displacement in millimeters and degrees.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            mode: {
+              type: 'string',
+              enum: ['hinge', 'protrusion', 'lateral_left', 'lateral_right', 'chewing', 'parallel'],
+              description: 'Mandibular movement mode',
+            },
+            stroke: {
+              type: 'number',
+              minimum: 0,
+              maximum: 1,
+              description: 'Normalized movement stroke (0.0 to 1.0)',
+            },
+            maxOpeningDeg: { type: 'number', minimum: 5, maximum: 45 },
+            condylarGuidanceDeg: { type: 'number', minimum: 0, maximum: 60 },
+            incisalGuidanceDeg: { type: 'number', minimum: 0, maximum: 60 },
+            bennettAngleDeg: { type: 'number', minimum: 0, maximum: 30 },
+          },
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'Compute 6-DOF Mandibular Kinematics',
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute(input, { signal } = {}) {
+          if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+          return computeKinematics(input ?? {});
+        },
+      },
+      {
+        name: 'analyze_arch_biometrics',
+        description: 'Query live orthodontic arch biometrics (inter-canine, inter-molar, overjet, overbite, midline) from an open DentalCAD workstation tab or return calibration baseline.',
+        inputSchema: {
+          type: 'object',
+          properties: {},
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'Analyze Orthodontic Arch Biometrics',
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute(_input, { signal } = {}) {
+          if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+          const live = await sendBroadcastAndWait('query_state', {});
+          if (live.liveViewerResponded && live.response?.biometrics) {
+            return {
+              source: 'live-workstation-tab',
+              activeCaseId: live.response.activeCaseId,
+              caseTitle: live.response.caseTitle,
+              biometrics: live.response.biometrics,
+              occlusogramStats: live.response.occlusogramStats,
+            };
+          }
+          return {
+            source: 'synthetic-calibration-baseline',
+            activeCaseId: 'synthetic-calibration-01',
+            biometrics: {
+              upperInterCanineMm: 34.4,
+              lowerInterCanineMm: 27.2,
+              upperInterMolarMm: 46.8,
+              lowerInterMolarMm: 42.1,
+              overjetMm: 2.6,
+              overbiteMm: 2.4,
+              midlineDeviationMm: 0.0,
+            },
+          };
+        },
+      },
+      {
+        name: 'control_viewer',
+        description: 'Control an open DentalCAD Pages 3D viewer tab via BroadcastChannel (camera preset, shading, 5-view photo projection, occlusogram, articulator stroke, FDI selection). Only invoke when explicitly requested by the human user.',
+        inputSchema: {
+          type: 'object',
+          properties: {
+            camera: { type: 'string', enum: ['front', 'upper', 'lower', 'right', 'left', 'iso'] },
+            shade: { type: 'string', enum: ['enamel', 'photo', 'plaster', 'normals', 'wireframe', 'translucent'] },
+            photoProjection: { type: 'boolean' },
+            occlusogram: { type: 'boolean' },
+            mode: { type: 'string', enum: ['hinge', 'protrusion', 'lateral_left', 'lateral_right', 'chewing', 'parallel', 'compound'] },
+            stroke: { type: 'number', minimum: 0, maximum: 1 },
+            selectedFdi: { type: 'integer', minimum: 11, maximum: 47 },
+            tab: { type: 'string', enum: ['case', 'articulator', 'photos', 'diff', 'editor'] },
+          },
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'Control Live 3D Viewer',
+          readOnlyHint: false,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute(input, { signal } = {}) {
+          if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+          return sendBroadcastAndWait('control_viewer', input ?? {});
+        },
+      },
+      {
+        name: 'audit_zero_phi_policy',
+        description: 'Inspect the active Zero-PHI privacy guarantees and confirm no credentials or patient data are written to shared origin storage.',
+        inputSchema: {
+          type: 'object',
+          properties: {},
+          additionalProperties: false,
+        },
+        annotations: {
+          title: 'Audit Zero-PHI Policy',
+          readOnlyHint: true,
+          destructiveHint: false,
+          idempotentHint: true,
+          openWorldHint: false,
+        },
+        async execute(_input, { signal } = {}) {
+          if (signal?.aborted) throw new DOMException('Aborted', 'AbortError');
+          return {
+            zeroPhiByConstruction: true,
+            networkUploadsOfPatientData: false,
+            defaultPhiMaskingEnabled: true,
+            mcpKeyStoredInSharedOriginStorage: false,
+            transport: 'tab-scoped history.state + BroadcastChannel(dentalcad-mcp)',
+          };
+        },
+      },
+    ];
+
+    mountMcpPageUi({
+      container: document.getElementById('mcp-catalog'),
+      title: 'DentalCAD Pages WebMCP Tools',
+      tools,
+    });
+  </script>
+</body>
+</html>

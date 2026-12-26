@@ -1,0 +1,48 @@
+{
+  "name": "dentalcad-pages2 Development Container",
+  "image": "mcr.microsoft.com/devcontainers/typescript-node:1-22-bookworm",
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/docker-outside-of-docker:1": {}
+  },
+  "forwardPorts": [5173, 4173, 8788],
+  "portsAttributes": {
+    "5173": {
+      "label": "Vite Dev Server (dentalcad-pages2)",
+      "onAutoForward": "notify"
+    },
+    "4173": {
+      "label": "Vite / CLI Static Preview",
+      "onAutoForward": "silent"
+    },
+    "8788": {
+      "label": "ai-proxy Local MCP Relay",
+      "onAutoForward": "silent"
+    }
+  },
+  "runArgs": [
+    "--add-host=host.docker.internal:host-gateway"
+  ],
+  "containerEnv": {
+    "AI_PROXY_URL": "http://host.docker.internal:8788"
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "dbaeumer.vscode-eslint",
+        "esbenp.prettier-vscode",
+        "bradlc.vscode-tailwindcss",
+        "vitest.explorer",
+        "ryanluker.vscode-coverage-gutters"
+      ],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "editor.formatOnSave": true,
+        "typescript.tsdk": "node_modules/typescript/lib"
+      }
+    }
+  },
+  "postCreateCommand": "npm ci && npm run build",
+  "remoteUser": "node"
+}

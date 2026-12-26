@@ -1,0 +1,24 @@
+node_modules/
+dist/
+coverage/
+.vite/
+*.local
+.DS_Store
+
+# Zero-PHI guard: never commit real patient scans or clinical records
+*.stl
+*.STL
+*.ply
+*.PLY
+*.obj
+*.OBJ
+*.dcm
+*.DCM
+*.zip
+patient-data/
+scans/
+fixtures/real/
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/refs/

@@ -1,0 +1,188 @@
+{
+  "generatedAt": "2026-12-26T14:35:45.065Z",
+  "overallLineCoverage": 77.9,
+  "linesFound": 3312,
+  "linesHit": 2579,
+  "files": [
+    {
+      "file": "src/core/anonymize.ts",
+      "lf": 70,
+      "lh": 68,
+      "fnf": 4,
+      "fnh": 4,
+      "brf": 15,
+      "brh": 7,
+      "linePct": 97.1
+    },
+    {
+      "file": "src/core/archMeasurements.ts",
+      "lf": 105,
+      "lh": 96,
+      "fnf": 3,
+      "fnh": 3,
+      "brf": 38,
+      "brh": 27,
+      "linePct": 91.4
+    },
+    {
+      "file": "src/core/articulatorKinematics.ts",
+      "lf": 227,
+      "lh": 217,
+      "fnf": 5,
+      "fnh": 5,
+      "brf": 33,
+      "brh": 29,
+      "linePct": 95.6
+    },
+    {
+      "file": "src/core/bundleParser.ts",
+      "lf": 318,
+      "lh": 179,
+      "fnf": 13,
+      "fnh": 6,
+      "brf": 80,
+      "brh": 34,
+      "linePct": 56.3
+    },
+    {
+      "file": "src/core/caseStorage.ts",
+      "lf": 133,
+      "lh": 74,
+      "fnf": 11,
+      "fnh": 9,
+      "brf": 21,
+      "brh": 9,
+      "linePct": 55.6
+    },
+    {
+      "file": "src/core/i18n.ts",
+      "lf": 283,
+      "lh": 281,
+      "fnf": 1,
+      "fnh": 0,
+      "brf": 0,
+      "brh": 0,
+      "linePct": 99.3
+    },
+    {
+      "file": "src/core/index.ts",
+      "lf": 13,
+      "lh": 13,
+      "fnf": 0,
+      "fnh": 0,
+      "brf": 0,
+      "brh": 0,
+      "linePct": 100
+    },
+    {
+      "file": "src/core/modelDiff.ts",
+      "lf": 190,
+      "lh": 185,
+      "fnf": 3,
+      "fnh": 3,
+      "brf": 40,
+      "brh": 34,
+      "linePct": 97.4
+    },
+    {
+      "file": "src/core/occlusogram.ts",
+      "lf": 234,
+      "lh": 226,
+      "fnf": 8,
+      "fnh": 8,
+      "brf": 65,
+      "brh": 54,
+      "linePct": 96.6
+    },
+    {
+      "file": "src/core/proceduralArch.ts",
+      "lf": 372,
+      "lh": 372,
+      "fnf": 12,
+      "fnh": 12,
+      "brf": 108,
+      "brh": 106,
+      "linePct": 100
+    },
+    {
+      "file": "src/core/stl.ts",
+      "lf": 266,
+      "lh": 247,
+      "fnf": 8,
+      "fnh": 8,
+      "brf": 51,
+      "brh": 44,
+      "linePct": 92.9
+    },
+    {
+      "file": "src/core/toothEditor.ts",
+      "lf": 479,
+      "lh": 460,
+      "fnf": 10,
+      "fnh": 9,
+      "brf": 132,
+      "brh": 84,
+      "linePct": 96
+    },
+    {
+      "file": "src/core/types.ts",
+      "lf": 92,
+      "lh": 92,
+      "fnf": 2,
+      "fnh": 2,
+      "brf": 8,
+      "brh": 8,
+      "linePct": 100
+    },
+    {
+      "file": "src/core/urlState.ts",
+      "lf": 86,
+      "lh": 69,
+      "fnf": 5,
+      "fnh": 3,
+      "brf": 17,
+      "brh": 7,
+      "linePct": 80.2
+    },
+    {
+      "file": "src/lib/themes.ts",
+      "lf": 231,
+      "lh": 0,
+      "fnf": 1,
+      "fnh": 1,
+      "brf": 1,
+      "brh": 1,
+      "linePct": 0
+    },
+    {
+      "file": "src/lib/utils.ts",
+      "lf": 5,
+      "lh": 0,
+      "fnf": 1,
+      "fnh": 0,
+      "brf": 1,
+      "brh": 0,
+      "linePct": 0
+    },
+    {
+      "file": "src/lib/three/meshBuilder.ts",
+      "lf": 142,
+      "lh": 0,
+      "fnf": 1,
+      "fnh": 0,
+      "brf": 1,
+      "brh": 0,
+      "linePct": 0
+    },
+    {
+      "file": "src/lib/three/photoProjectionMaterial.ts",
+      "lf": 66,
+      "lh": 0,
+      "fnf": 1,
+      "fnh": 0,
+      "brf": 1,
+      "brh": 0,
+      "linePct": 0
+    }
+  ]
+}

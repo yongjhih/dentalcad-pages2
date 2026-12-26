@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* High-Density Clinical Matrix (japanese-high-density-web) Design Tokens */
+:root {
+  --radius: 0.1875rem;
+  --background: #f2f3f5;
+  --foreground: #111315;
+  --card: #ffffff;
+  --card-foreground: #111315;
+  --popover: #ffffff;
+  --popover-foreground: #111315;
+  --primary: #e60012;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f7;
+  --secondary-foreground: #111315;
+  --muted: #eceef2;
+  --muted-foreground: #525b66;
+  --accent: #f8e7e8;
+  --accent-foreground: #b4000e;
+  --destructive: #c81e1e;
+  --destructive-foreground: #ffffff;
+  --border: #d0d5dd;
+  --input: #c4cbd6;
+  --ring: #e60012;
+  --surface-header: #f5f6f8;
+  --surface-viewport: #171b21;
+  --clinical-ok: #15803d;
+  --clinical-warn: #d97706;
+  --clinical-heavy: #e60012;
+  --clinical-cold: #0284c7;
+  --font-sans: "Noto Sans", "Noto Sans TC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.dark {
+  --background: #0c0f13;
+  --foreground: #f2f4f7;
+  --card: #131820;
+  --card-foreground: #f2f4f7;
+  --popover: #161c26;
+  --popover-foreground: #f2f4f7;
+  --primary: #ef3340;
+  --primary-foreground: #ffffff;
+  --secondary: #1b222d;
+  --secondary-foreground: #f2f4f7;
+  --muted: #181f29;
+  --muted-foreground: #98a2b3;
+  --accent: #2c171b;
+  --accent-foreground: #fda4af;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #26303d;
+  --input: #313d4d;
+  --ring: #ef3340;
+  --surface-header: #171d26;
+  --surface-viewport: #090c10;
+  --clinical-ok: #22c55e;
+  --clinical-warn: #f59e0b;
+  --clinical-heavy: #ef3340;
+  --clinical-cold: #38bdf8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 1px);
+  --radius-md: var(--radius);
+  --radius-lg: calc(var(--radius) + 2px);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    caret-color: var(--primary);
+  }
+  ::selection {
+    background-color: var(--primary);
+    color: var(--primary-foreground);
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 1px;
+  }
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision hairlines & themed compact scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--muted);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--input);
+  border-radius: 1px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted-foreground);
+}
+
+/* High-density module framing */
+.clinical-module {
+  background-color: var(--card);
+  border: 1px solid var(--border);
+}
+
+.clinical-module-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3125rem 0.5rem;
+  background-color: var(--surface-header);
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
