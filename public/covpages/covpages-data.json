@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T14:35:45.065Z",
-  "overallLineCoverage": 77.9,
+  "generatedAt": "2026-12-26T14:40:23.443Z",
+  "overallLineCoverage": 91.5,
   "linesFound": 3312,
-  "linesHit": 2579,
+  "linesHit": 3032,
   "files": [
     {
       "file": "src/core/anonymize.ts",
@@ -10,8 +10,8 @@
       "lh": 68,
       "fnf": 4,
       "fnh": 4,
-      "brf": 15,
-      "brh": 7,
+      "brf": 16,
+      "brh": 9,
       "linePct": 97.1
     },
     {
@@ -37,12 +37,12 @@
     {
       "file": "src/core/bundleParser.ts",
       "lf": 318,
-      "lh": 179,
+      "lh": 272,
       "fnf": 13,
-      "fnh": 6,
-      "brf": 80,
-      "brh": 34,
-      "linePct": 56.3
+      "fnh": 12,
+      "brf": 121,
+      "brh": 81,
+      "linePct": 85.5
     },
     {
       "file": "src/core/caseStorage.ts",
@@ -57,12 +57,12 @@
     {
       "file": "src/core/i18n.ts",
       "lf": 283,
-      "lh": 281,
+      "lh": 283,
       "fnf": 1,
-      "fnh": 0,
-      "brf": 0,
-      "brh": 0,
-      "linePct": 99.3
+      "fnh": 1,
+      "brf": 2,
+      "brh": 1,
+      "linePct": 100
     },
     {
       "file": "src/core/index.ts",
@@ -117,12 +117,12 @@
     {
       "file": "src/core/toothEditor.ts",
       "lf": 479,
-      "lh": 460,
+      "lh": 468,
       "fnf": 10,
       "fnh": 9,
-      "brf": 132,
-      "brh": 84,
-      "linePct": 96
+      "brf": 133,
+      "brh": 93,
+      "linePct": 97.7
     },
     {
       "file": "src/core/types.ts",
@@ -147,32 +147,32 @@
     {
       "file": "src/lib/themes.ts",
       "lf": 231,
-      "lh": 0,
-      "fnf": 1,
-      "fnh": 1,
-      "brf": 1,
-      "brh": 1,
-      "linePct": 0
+      "lh": 231,
+      "fnf": 2,
+      "fnh": 2,
+      "brf": 8,
+      "brh": 6,
+      "linePct": 100
     },
     {
       "file": "src/lib/utils.ts",
       "lf": 5,
-      "lh": 0,
+      "lh": 5,
       "fnf": 1,
-      "fnh": 0,
+      "fnh": 1,
       "brf": 1,
-      "brh": 0,
-      "linePct": 0
+      "brh": 1,
+      "linePct": 100
     },
     {
       "file": "src/lib/three/meshBuilder.ts",
       "lf": 142,
-      "lh": 0,
-      "fnf": 1,
-      "fnh": 0,
-      "brf": 1,
-      "brh": 0,
-      "linePct": 0
+      "lh": 114,
+      "fnf": 2,
+      "fnh": 2,
+      "brf": 34,
+      "brh": 19,
+      "linePct": 80.3
     },
     {
       "file": "src/lib/three/photoProjectionMaterial.ts",

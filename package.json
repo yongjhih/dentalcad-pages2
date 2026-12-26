@@ -16,6 +16,8 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
+    "selftest": "node scripts/selftest.mjs",
     "covpages": "node scripts/generate-covpages.mjs",
     "audit:phi": "node bin/dentalcad.mjs audit-phi dist",
     "cli": "node bin/dentalcad.mjs"
@@ -32,6 +34,7 @@
     "three": "^0.184.0"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^6.6.3",
     "@testing-library/react": "^16.3.2",

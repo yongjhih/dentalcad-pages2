@@ -31,6 +31,8 @@
 npm ci
 npm run dev
 npm run test:coverage
+npm run test:e2e
+npm run selftest
 npm run covpages
 npm run build
 npm run audit:phi
